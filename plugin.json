@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shapers",
+  "version": "0.2.6",
+  "description": "Find engineers and scientists through verifiable public work across GitHub PRs, research papers, patents, and SBIR awards with primary-source links.",
+  "author": {
+    "name": "Shapers",
+    "email": "support@shapers.si",
+    "url": "https://shapers.si"
+  },
+  "homepage": "https://shapers.si",
+  "repository": "https://github.com/Luca-Blight/shapers-mcp",
+  "license": "MIT",
+  "keywords": [
+    "shapers",
+    "talent-search",
+    "mcp",
+    "x402",
+    "engineering-hiring",
+    "provenance"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shapers",
+        "shortDescription": "Search engineers by real work",
+        "longDescription": "Find and verify engineers and research scientists through public work — GitHub pull requests, OpenAlex and ORCID papers, USPTO patents, and SBIR awards — with primary-source links.",
+        "developerName": "Shapers",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Find robotics autonomy engineers who maintain open source ROS 2 packages.",
+          "Look up the builder torvalds and show the public work that supports the profile.",
+          "Find open-source repositories similar to karpathy/llm.c and their top contributors."
+        ]
+      }
+    }
+  }
+}

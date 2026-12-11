@@ -9,11 +9,16 @@ The remote endpoint is `https://mcp.shapers.si/mcp` and uses Streamable HTTP. Si
 | Client | Connect |
 | --- | --- |
 | Claude Code | Run `claude mcp add --transport http shapers https://mcp.shapers.si/mcp`, then open `/mcp` to authenticate. |
-| Codex | Run `codex mcp add shapers --url https://mcp.shapers.si/mcp`, then `codex mcp login shapers`. |
+| Codex / Agent Plugins | Run `codex mcp add shapers --url https://mcp.shapers.si/mcp` (and `codex mcp login shapers`), or load the root [plugin.json](plugin.json) manifest. |
 | VS Code | Run **MCP: Add Server**, select HTTP, enter the endpoint, and name it `shapers`. |
 | Cursor | Copy the Shapers entry from [.mcp.json](.mcp.json) into your MCP settings. |
 | Grok Build | The [.grok-plugin manifest](.grok-plugin/plugin.json) uses the same remote MCP configuration. |
+| Grok Web | Open `grok.com/connectors`, select **New Connector -> Custom**, and enter `https://mcp.shapers.si/mcp`. |
 | Gemini CLI | Run `gemini extensions install https://github.com/Luca-Blight/shapers-mcp`, enter your Shapers API key at the prompt, restart Gemini CLI, and run `gemini mcp list`. |
+| Perplexity | Add `https://mcp.shapers.si/mcp` as a **Custom Remote Connector** in Account or Project settings. |
+| Mistral Le Chat | Go to **Connectors -> + Add Connector -> Custom MCP Connector** and enter `https://mcp.shapers.si/mcp`. |
+| Amazon Q CLI | Run `uvx shapers-mcp` via `~/.aws/amazonq/mcp.json` (`q mcp add`). |
+| Kiro Powers | Open the Kiro Powers panel, select **Add power from GitHub**, and enter `https://github.com/Luca-Blight/shapers-mcp`. |
 
 The Gemini CLI extension sends the key to the Shapers endpoint in the `X-API-Key` header. Keep it in your client’s private settings. OAuth clients discover the sign-in service from the MCP endpoint.
 
