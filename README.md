@@ -1,6 +1,6 @@
 # Shapers MCP
 
-[![Shapers MCP connector](https://glama.ai/mcp/connectors/si.shapers/shapers/badges/score.svg)](https://glama.ai/mcp/connectors/si.shapers/shapers)
+[![Shapers MCP connector](https://glama.ai/mcp/connectors/si.shapers/shapers/badges/score.svg)](https://glama.ai/mcp/connectors/si.shapers/shapers) [![PyPI version](https://img.shields.io/pypi/v/shapers-mcp)](https://pypi.org/project/shapers-mcp/)
 
 Find engineers and scientists through public work. Ask for a shortlist with sources, look up a builder, or find related projects. [Check tool costs](https://shapers.si/pricing).
 
@@ -33,6 +33,14 @@ shapers-mcp
 ```
 
 Set `SHAPERS_API_KEY` (sent as `X-API-Key`) or `SHAPERS_ACCESS_TOKEN` (sent as `Authorization: Bearer ...`) when calling authenticated tools, and `SHAPERS_MCP_URL` to override the endpoint.
+
+## Agent Skills
+
+Install portable Shapers workflow skills (`shapers-shortlist` and `shapers-x402`) for Claude Code, Cursor, Codex, Windsurf, and compatible agents:
+
+```bash
+npx skills add Luca-Blight/shapers-mcp
+```
 
 ## Inspect tools on Glama
 
