@@ -19,3 +19,11 @@ jobs:
         run: |
           python -m pip install --no-cache-dir .
           shapers-mcp --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Node bridge tests and pack dry-run
+        run: |
+          node --test tests/test_bridge.mjs
+          npm pack --dry-run
+          node ./bin/shapers-mcp.mjs --version
