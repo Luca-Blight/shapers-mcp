@@ -39,6 +39,21 @@ uvx shapers-mcp
 
 Set `SHAPERS_API_KEY` (sent as `X-API-Key`) or `SHAPERS_ACCESS_TOKEN` (sent as `Authorization: Bearer ...`) when calling authenticated tools, and `SHAPERS_MCP_URL` to override the endpoint.
 
+## What Shapers verifies
+
+Shapers retrieves candidates across **26 public record systems**—GitHub merged PRs and repositories, Hugging Face model cards, IETF RFCs/Internet-Drafts, ORCID/OpenAlex publications, USPTO granted patents, DoD SBIR/STTR awards, NASA NTRS & TechPort projects, US NRC ADAMS filings, SEC EDGAR Qualified Person (QP) mining consents, and national scientific report archives—explicitly separating individual authorship from project administration. See the [public-work verification guide](docs/public-work-verification.md), [source coverage ledger](https://shapers.si/coverage), and [Shapers vs. GitHub Search](https://shapers.si/guides/shapers-vs-github-search).
+
+## Pay-per-call x402 (Base USDC)
+
+Autonomous agents and CLI callers without an API key can pay per request in `USDC` on Base mainnet (`eip155:8453`) against `https://mcp.shapers.si/tools/*` (full machine-readable spec: [`shapers.si/x402/SKILL.md`](https://shapers.si/x402/SKILL.md)):
+
+| Endpoint | Spot Price (Base USDC) | Scope |
+| --- | --- | --- |
+| `GET https://mcp.shapers.si/tools/coverage` | Free (no auth) | Live source census and inclusion notes |
+| `POST https://mcp.shapers.si/tools/get_profile` | `$0.10` | One candidate profile + recent public artifacts |
+| `POST https://mcp.shapers.si/tools/find_similar_projects` | `$0.10` | Up to 5 adjacent open-source projects + contributors |
+| `POST https://mcp.shapers.si/tools/find_candidates` | `$0.35` | 5 evidence-ranked candidates per page (`offset` paginated; empty pages uncharged) |
+
 ## Agent Skills
 
 Install portable Shapers workflow skills (`shapers-shortlist` and `shapers-x402`) for Claude Code, Cursor, Codex, Windsurf, and compatible agents:
