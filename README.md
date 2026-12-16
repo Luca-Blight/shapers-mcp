@@ -2,6 +2,8 @@
 
 [![Shapers MCP connector](https://glama.ai/mcp/connectors/si.shapers/shapers/badges/score.svg)](https://glama.ai/mcp/connectors/si.shapers/shapers) [![PyPI version](https://img.shields.io/pypi/v/shapers-mcp)](https://pypi.org/project/shapers-mcp/) [![npm version](https://img.shields.io/npm/v/shapers-mcp)](https://www.npmjs.com/package/shapers-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-luca-blight-shapers-mcp-493c5fd4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-luca-blight-shapers-mcp-493c5fd4)
+
 Find engineers and scientists through public work. Ask for a shortlist with sources, look up a builder, or find related projects. [Check tool costs](https://shapers.si/pricing).
 
 The remote endpoint is `https://mcp.shapers.si/mcp` and uses Streamable HTTP. Sign in when your client prompts you.
