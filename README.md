@@ -1,22 +1,26 @@
 # Shapers MCP
 
-[![Shapers MCP connector](https://glama.ai/mcp/connectors/si.shapers/shapers/badges/score.svg)](https://glama.ai/mcp/connectors/si.shapers/shapers) [![PyPI version](https://img.shields.io/pypi/v/shapers-mcp)](https://pypi.org/project/shapers-mcp/) [![npm version](https://img.shields.io/npm/v/shapers-mcp)](https://www.npmjs.com/package/shapers-mcp)
+[![Shapers MCP connector](https://glama.ai/mcp/connectors/si.shapers/shapers/badges/score.svg)](https://glama.ai/mcp/connectors/si.shapers/shapers) [![PyPI version](https://img.shields.io/pypi/v/shapers-mcp)](https://pypi.org/project/shapers-mcp/)
 
 Find engineers and scientists through public work. Ask for a shortlist with sources, look up a builder, or find related projects. [Check tool costs](https://shapers.si/pricing).
 
-The remote endpoint is `https://mcp.shapers.si/mcp` and uses Streamable HTTP. Sign in when your client prompts you.
+**Migration target for this revision** — `https://shapers.si/mcp` (Streamable HTTP). Existing connections should keep their configured URL until the [release checks](https://github.com/Luca-Blight/shapers-mcp/blob/main/docs/origin-migration.md) pass. Published packages and directory entries can still use the previous host.
+
+## Client setup after verification
+
+For a new connection, sign in when prompted. Use a fresh OAuth session when changing hosts.
 
 | Client | Connect |
 | --- | --- |
-| Claude Code | Run `claude mcp add --transport http shapers https://mcp.shapers.si/mcp`, then open `/mcp` to authenticate. |
-| Codex / Agent Plugins | Run `codex mcp add shapers --url https://mcp.shapers.si/mcp` (and `codex mcp login shapers`), or load the root [plugin.json](plugin.json) manifest. |
+| Claude Code | Run `claude mcp add --transport http shapers https://shapers.si/mcp`, then open `/mcp` to authenticate. |
+| Codex / Agent Plugins | Run `codex mcp add shapers --url https://shapers.si/mcp` (and `codex mcp login shapers`), or load the root [plugin.json](plugin.json) manifest. |
 | VS Code | Run **MCP: Add Server**, select HTTP, enter the endpoint, and name it `shapers`. |
 | Cursor | Copy the Shapers entry from [.mcp.json](.mcp.json) into your MCP settings. |
 | Grok Build | The [.grok-plugin manifest](.grok-plugin/plugin.json) uses the same remote MCP configuration. |
-| Grok Web | Open `grok.com/connectors`, select **New Connector -> Custom**, and enter `https://mcp.shapers.si/mcp`. |
+| Grok Web | Open `grok.com/connectors`, select **New Connector -> Custom**, and enter `https://shapers.si/mcp`. |
 | Gemini CLI | Run `gemini extensions install https://github.com/Luca-Blight/shapers-mcp`, enter your Shapers API key at the prompt, restart Gemini CLI, and run `gemini mcp list`. |
-| Perplexity | Add `https://mcp.shapers.si/mcp` as a **Custom Remote Connector** in Account or Project settings. |
-| Mistral Le Chat | Go to **Connectors -> + Add Connector -> Custom MCP Connector** and enter `https://mcp.shapers.si/mcp`. |
+| Perplexity | Add `https://shapers.si/mcp` as a **Custom Remote Connector** in Account or Project settings. |
+| Mistral Le Chat | Go to **Connectors -> + Add Connector -> Custom MCP Connector** and enter `https://shapers.si/mcp`. |
 | Amazon Q CLI | Run `uvx shapers-mcp` via `~/.aws/amazonq/mcp.json` (`q mcp add`). |
 | Kiro Powers | Open the Kiro Powers panel, select **Add power from GitHub**, and enter `https://github.com/Luca-Blight/shapers-mcp`. |
 
@@ -24,20 +28,18 @@ The Gemini CLI extension sends the key to the Shapers endpoint in the `X-API-Key
 
 ## Local stdio bridge (npm & PyPI)
 
-For MCP clients or registries that expect a local `stdio` command, run the zero-dependency `shapers-mcp` bridge via Node (`npx`) or Python (`uvx` / `pip`), forwarding JSON-RPC over Streamable HTTP to `https://mcp.shapers.si/mcp`:
+This revision of the zero-dependency bridge forwards JSON-RPC to `https://shapers.si/mcp`. To test this checkout locally without changing installed clients, run one of the following from the repository root.
 
 ```bash
-npx -y shapers-mcp
+node ./bin/shapers-mcp.mjs --help
+PYTHONPATH=src python -m shapers_mcp --help
 ```
 
-Or with Python:
+Omit `--help` to run the bridge. For Python, `uvx shapers-mcp` uses the published PyPI release, which may have a different default. Check its help before connecting. Use Node from a reviewed checkout until an official npm release is verified.
 
-```bash
-uvx shapers-mcp
-# or: pip install shapers-mcp && shapers-mcp
-```
+Set `SHAPERS_API_KEY` (sent as `X-API-Key`) or `SHAPERS_ACCESS_TOKEN` (sent as `Authorization: Bearer ...`) when calling authenticated tools. The bridge chooses `--url` first, then a nonempty `SHAPERS_MCP_URL`, then its default. Only override with a trusted endpoint. Redirects are refused.
 
-Set `SHAPERS_API_KEY` (sent as `X-API-Key`) or `SHAPERS_ACCESS_TOKEN` (sent as `Authorization: Bearer ...`) when calling authenticated tools, and `SHAPERS_MCP_URL` to override the endpoint.
+**Compatibility** — To keep a client on its existing host, pin `SHAPERS_MCP_URL=https://mcp.shapers.si/mcp` in its private bridge environment and remove any conflicting `--url`. For direct HTTP clients, keep the existing server URL in client settings. The bridge override does not change manifests or paid HTTP requests.
 
 ## What Shapers verifies
 
@@ -45,14 +47,15 @@ Shapers retrieves candidates across **26 public record systems**—GitHub merged
 
 ## Pay-per-call x402 (Base USDC)
 
-Autonomous agents and CLI callers without an API key can pay per request in `USDC` on Base mainnet (`eip155:8453`) against `https://mcp.shapers.si/tools/*` (full machine-readable spec: [`shapers.si/x402/SKILL.md`](https://shapers.si/x402/SKILL.md)):
+Autonomous agents and CLI callers without an API key can pay per request in `USDC` on Base mainnet (`eip155:8453`) against `https://shapers.si/tools/*` (full machine-readable spec: [`shapers.si/x402/SKILL.md`](https://shapers.si/x402/SKILL.md)):
 
 | Endpoint | Spot Price (Base USDC) | Scope |
 | --- | --- | --- |
-| `GET https://mcp.shapers.si/tools/coverage` | Free (no auth) | Live source census and inclusion notes |
-| `POST https://mcp.shapers.si/tools/get_profile` | `$0.10` | One candidate profile + recent public artifacts |
-| `POST https://mcp.shapers.si/tools/find_similar_projects` | `$0.10` | Up to 5 adjacent open-source projects + contributors |
-| `POST https://mcp.shapers.si/tools/find_candidates` | `$0.35` | 5 evidence-ranked candidates per page (`offset` paginated; empty pages uncharged) |
+| `GET https://shapers.si/tools/listing` | Free (no auth) | Tool metadata and pricing |
+| `GET https://shapers.si/tools/coverage` | Free (no auth) | Live source census and inclusion notes |
+| `POST https://shapers.si/tools/get_profile` | `$0.10` | One candidate profile + recent public artifacts |
+| `POST https://shapers.si/tools/find_similar_projects` | `$0.10` | Up to 5 adjacent open-source projects + contributors |
+| `POST https://shapers.si/tools/find_candidates` | `$0.35` | 5 evidence-ranked candidates per page (`offset` paginated; empty pages uncharged) |
 
 ## Agent Skills
 

@@ -5,6 +5,8 @@ from __future__ import annotations
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import threading
@@ -12,6 +14,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from shapers_mcp import DEFAULT_MCP_URL
+from shapers_mcp.cli import build_parser
 from shapers_mcp.bridge import StreamableHTTPBridge, parse_sse_events
 
 
@@ -27,11 +31,21 @@ class _MockMCPHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
         return
 
+    def do_GET(self) -> None:
+        self.recorder.requests.append(({}, {}))
+        self.send_error(400)
+
     def do_POST(self) -> None:
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length).decode("utf-8"))
         headers = {k.lower(): v for k, v in self.headers.items()}
         self.recorder.requests.append((headers, body))
+
+        if self.recorder.mode == "redirect":
+            self.send_response(302)
+            self.send_header("Location", "/other")
+            self.end_headers()
+            return
 
         method = body.get("method")
         if self.recorder.mode == "error_401":
@@ -110,6 +124,20 @@ class _MockMCPHandler(BaseHTTPRequestHandler):
         self.wfile.write(resp)
 
 
+class EndpointTest(unittest.TestCase):
+    @patch.dict(os.environ, {}, clear=True)
+    def test_default_and_override_precedence(self):
+        self.assertEqual(DEFAULT_MCP_URL, "https://shapers.si/mcp")
+        self.assertEqual(StreamableHTTPBridge().url, DEFAULT_MCP_URL)
+        self.assertEqual(build_parser().parse_args([]).url, DEFAULT_MCP_URL)
+        os.environ["SHAPERS_MCP_URL"] = ""
+        self.assertEqual(build_parser().parse_args([]).url, DEFAULT_MCP_URL)
+        os.environ["SHAPERS_MCP_URL"] = "https://mcp.shapers.si/mcp"
+        self.assertEqual(build_parser().parse_args([]).url, os.environ["SHAPERS_MCP_URL"])
+        custom = "https://example.test/mcp"
+        self.assertEqual(build_parser().parse_args(["--url", custom]).url, custom)
+
+
 class BridgeTest(unittest.TestCase):
     def setUp(self) -> None:
         self.recorder = _Recorder()
@@ -161,6 +189,13 @@ class BridgeTest(unittest.TestCase):
         self.assertNotIn("mcp-session-id", self.recorder.requests[0][0])
         self.assertEqual(self.recorder.requests[1][0]["mcp-session-id"], "sess-abc-123")
         self.assertEqual(self.recorder.requests[2][0]["mcp-session-id"], "sess-abc-123")
+
+    def test_redirect_does_not_replay_credentials(self):
+        self.recorder.mode = "redirect"
+        bridge = StreamableHTTPBridge(url=self.url, api_key="test", session_id="private")
+        reply = bridge.send_message({"jsonrpc": "2.0", "id": 7, "method": "tools/list"})
+        self.assertEqual(len(self.recorder.requests), 1)
+        self.assertIn("HTTP 302", reply[0]["error"]["message"])
 
     def test_sse_stream_response(self) -> None:
         self.recorder.mode = "sse"

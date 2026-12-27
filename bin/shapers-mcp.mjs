@@ -3,11 +3,11 @@
  * Stdio-to-Streamable-HTTP JSON-RPC bridge for the Shapers MCP server.
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
-export const DEFAULT_MCP_URL = "https://mcp.shapers.si/mcp";
+export const DEFAULT_MCP_URL = "https://shapers.si/mcp";
 
 function readPackageVersion() {
   try {
@@ -153,6 +153,7 @@ export class StreamableHTTPBridge {
     try {
       const resp = await this.fetchImpl(this.url, {
         method: "POST",
+        redirect: "error", // Never replay credentials or session IDs at another URL.
         headers: this.buildHeaders(),
         body: JSON.stringify(payload),
         signal: controller.signal,
@@ -247,7 +248,8 @@ async function main() {
   await bridge.serveStdio();
 }
 
-const isEntrypoint = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+const isEntrypoint = process.argv[1] && existsSync(process.argv[1]) &&
+  fileURLToPath(import.meta.url) === realpathSync(process.argv[1]);
 if (isEntrypoint) {
   main().catch((err) => {
     process.stderr.write(`shapers-mcp fatal: ${err?.stack || err}\n`);
