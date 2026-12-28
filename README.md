@@ -9,12 +9,14 @@ Find engineers and scientists through public work. Ask for a shortlist with sour
 ## Client setup after verification
 
 For a new connection, sign in when prompted. Use a fresh OAuth session when changing hosts.
+The Kiro and VS Code links open the server configuration for review. Confirm the URL is `https://shapers.si/mcp` before installing.
 
 | Client | Connect |
 | --- | --- |
 | Claude Code | Run `claude mcp add --transport http shapers https://shapers.si/mcp`, then open `/mcp` to authenticate. |
 | Codex / Agent Plugins | Run `codex mcp add shapers --url https://shapers.si/mcp` (and `codex mcp login shapers`), or load the root [plugin.json](plugin.json) manifest. |
-| VS Code | Run **MCP: Add Server**, select HTTP, enter the endpoint, and name it `shapers`. |
+| VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522shapers%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fshapers.si%252Fmcp%2522%257D) or run **MCP: Add Server**, select HTTP, enter the endpoint, and name it `shapers`. |
+| Kiro IDE | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=shapers&config=%7B%22url%22%3A%22https%3A%2F%2Fshapers.si%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) or add `"shapers": {"url": "https://shapers.si/mcp"}` under `mcpServers` in `~/.kiro/settings/mcp.json`. |
 | Cursor | Copy the Shapers entry from [.mcp.json](.mcp.json) into your MCP settings. |
 | Grok Build | The [.grok-plugin manifest](.grok-plugin/plugin.json) uses the same remote MCP configuration. |
 | Grok Web | Open `grok.com/connectors`, select **New Connector -> Custom**, and enter `https://shapers.si/mcp`. |
