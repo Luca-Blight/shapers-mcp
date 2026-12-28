@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "shapers",
+  "displayName": "Shapers",
+  "version": "0.2.8",
+  "description": "Find engineers and scientists by their public work. Check who maintains a package, read a contributor’s profile, or explore related projects.",
+  "author": {
+    "name": "Shapers",
+    "email": "support@shapers.si",
+    "url": "https://shapers.si"
+  },
+  "homepage": "https://shapers.si",
+  "repository": "https://github.com/Luca-Blight/shapers-mcp",
+  "license": "MIT",
+  "logo": "assets/shapers.svg",
+  "suggestedPrompts": [
+    "Which public sources can Shapers search for work on robotics?",
+    "Find the maintainers of ROS 2 navigation packages and link their package declarations.",
+    "Find five open-source projects similar to karpathy/llm.c and link each repository."
+  ]
+}
