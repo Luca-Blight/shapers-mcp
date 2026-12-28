@@ -1,6 +1,6 @@
 """Official Shapers MCP stdio-to-Streamable-HTTP bridge."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DEFAULT_MCP_URL = "https://shapers.si/mcp"
 
 __all__ = ["__version__", "DEFAULT_MCP_URL"]

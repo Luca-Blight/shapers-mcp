@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -14,7 +15,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from shapers_mcp import DEFAULT_MCP_URL
+from shapers_mcp import DEFAULT_MCP_URL, __version__
 from shapers_mcp.cli import build_parser
 from shapers_mcp.bridge import StreamableHTTPBridge, parse_sse_events
 
@@ -125,6 +126,19 @@ class _MockMCPHandler(BaseHTTPRequestHandler):
 
 
 class EndpointTest(unittest.TestCase):
+    @unittest.skipUnless(sys.version_info >= (3, 11), "tomllib requires Python 3.11+")
+    def test_python_release_version(self):
+        import tomllib
+
+        with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as source:
+            version = tomllib.load(source)["project"]["version"]
+        self.assertEqual(__version__, version)
+        output = io.StringIO()
+        with redirect_stdout(output), self.assertRaises(SystemExit) as exit_status:
+            build_parser().parse_args(["--version"])
+        self.assertEqual(exit_status.exception.code, 0)
+        self.assertEqual(output.getvalue().strip(), f"shapers-mcp {version}")
+
     @patch.dict(os.environ, {}, clear=True)
     def test_default_and_override_precedence(self):
         self.assertEqual(DEFAULT_MCP_URL, "https://shapers.si/mcp")
@@ -184,6 +198,7 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(lines[1]["result"]["tools"][0]["name"], "find_candidates")
 
         self.assertEqual(len(self.recorder.requests), 3)
+        self.assertEqual(self.recorder.requests[0][0]["user-agent"], f"shapers-mcp/{__version__}")
         self.assertEqual(self.recorder.requests[0][0]["x-api-key"], "sh_test_key")
         self.assertEqual(self.recorder.requests[0][0]["authorization"], "Bearer tok_xyz")
         self.assertNotIn("mcp-session-id", self.recorder.requests[0][0])

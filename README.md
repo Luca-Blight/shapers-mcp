@@ -4,7 +4,7 @@
 
 Find engineers and scientists through public work. Ask for a shortlist with sources, look up a builder, or find related projects. [Check tool costs](https://shapers.si/pricing).
 
-**Migration target for this revision** — `https://shapers.si/mcp` (Streamable HTTP). Existing connections should keep their configured URL until the [release checks](https://github.com/Luca-Blight/shapers-mcp/blob/main/docs/origin-migration.md) pass. Published packages and directory entries can still use the previous host.
+**Streamable HTTP endpoint** — `https://shapers.si/mcp`. The Python bridge defaults to this URL starting with version 0.1.1. Keep existing connections on their configured URL until the [release checks](https://github.com/Luca-Blight/shapers-mcp/blob/main/docs/origin-migration.md) pass.
 
 ## Client setup after verification
 
@@ -21,7 +21,7 @@ For a new connection, sign in when prompted. Use a fresh OAuth session when chan
 | Gemini CLI | Run `gemini extensions install https://github.com/Luca-Blight/shapers-mcp`, enter your Shapers API key at the prompt, restart Gemini CLI, and run `gemini mcp list`. |
 | Perplexity | Add `https://shapers.si/mcp` as a **Custom Remote Connector** in Account or Project settings. |
 | Mistral Le Chat | Go to **Connectors -> + Add Connector -> Custom MCP Connector** and enter `https://shapers.si/mcp`. |
-| Amazon Q CLI | Run `uvx shapers-mcp` via `~/.aws/amazonq/mcp.json` (`q mcp add`). |
+| Amazon Q CLI | Once [PyPI](https://pypi.org/project/shapers-mcp/#history) lists 0.1.1, set `uvx` as the command and `shapers-mcp@0.1.1` as its argument in `~/.aws/amazonq/mcp.json`. |
 | Kiro Powers | Open the Kiro Powers panel, select **Add power from GitHub**, and enter `https://github.com/Luca-Blight/shapers-mcp`. |
 
 The Gemini CLI extension sends the key to the Shapers endpoint in the `X-API-Key` header. Keep it in your client’s private settings. OAuth clients discover the sign-in service from the MCP endpoint.
@@ -35,7 +35,7 @@ node ./bin/shapers-mcp.mjs --help
 PYTHONPATH=src python -m shapers_mcp --help
 ```
 
-Omit `--help` to run the bridge. For Python, `uvx shapers-mcp` uses the published PyPI release, which may have a different default. Check its help before connecting. Use Node from a reviewed checkout until an official npm release is verified.
+Once [PyPI](https://pypi.org/project/shapers-mcp/#history) lists 0.1.1, check the Python bridge with `uvx shapers-mcp@0.1.1 --version` and `uvx shapers-mcp@0.1.1 --help`. Confirm the default URL is `https://shapers.si/mcp` before connecting. Omit `--help` to run the bridge. Use Node from a reviewed checkout until an official npm release is verified.
 
 Set `SHAPERS_API_KEY` (sent as `X-API-Key`) or `SHAPERS_ACCESS_TOKEN` (sent as `Authorization: Bearer ...`) when calling authenticated tools. The bridge chooses `--url` first, then a nonempty `SHAPERS_MCP_URL`, then its default. Only override with a trusted endpoint. Redirects are refused.
 

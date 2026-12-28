@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shapers-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Shapers MCP stdio bridge for finding engineers and scientists from verifiable public work (GitHub, OpenAlex/ORCID, patents, SBIR, filings)."
 readme = "README.md"
 license = "MIT"
