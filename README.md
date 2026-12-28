@@ -18,6 +18,7 @@ For a new connection, sign in when prompted. Use a fresh OAuth session when chan
 | Cursor | Copy the Shapers entry from [.mcp.json](.mcp.json) into your MCP settings. |
 | Grok Build | The [.grok-plugin manifest](.grok-plugin/plugin.json) uses the same remote MCP configuration. |
 | Grok Web | Open `grok.com/connectors`, select **New Connector -> Custom**, and enter `https://shapers.si/mcp`. |
+| Google Antigravity | From a reviewed checkout, run `agy plugin install .`. Open `/plugin`, expand **shapers** under **Installed**, and choose **Sign in**. See the [native package guide](.antigravity-plugin/README.md). |
 | Gemini CLI | Run `gemini extensions install https://github.com/Luca-Blight/shapers-mcp`, enter your Shapers API key at the prompt, restart Gemini CLI, and run `gemini mcp list`. |
 | Perplexity | Add `https://shapers.si/mcp` as a **Custom Remote Connector** in Account or Project settings. |
 | Mistral Le Chat | Go to **Connectors -> + Add Connector -> Custom MCP Connector** and enter `https://shapers.si/mcp`. |
