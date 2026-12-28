@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import http from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -23,6 +26,12 @@ function startMockServer() {
     req.on("end", () => {
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
       recorder.requests.push({ headers: req.headers, body });
+
+      if (recorder.mode === "redirect" && req.url === "/mcp") {
+        res.writeHead(307, { Location: "/other" });
+        res.end();
+        return;
+      }
 
       if (recorder.mode === "error_401") {
         res.writeHead(401, { "Content-Type": "application/json" });
@@ -183,7 +192,13 @@ test("parses multi-line SSE payloads, CLI flags, --help, and --version", () => {
   assert.equal(parsed.url, "https://example.test/mcp");
   assert.equal(parsed.apiKey, "env_key");
   assert.equal(parsed.timeoutMs, 10000);
-  assert.equal(DEFAULT_MCP_URL, "https://mcp.shapers.si/mcp");
+  assert.equal(DEFAULT_MCP_URL, "https://shapers.si/mcp");
+  assert.equal(new StreamableHTTPBridge().url, DEFAULT_MCP_URL);
+  assert.equal(parseArgs([], {}).url, DEFAULT_MCP_URL);
+  assert.equal(parseArgs([], { SHAPERS_MCP_URL: "" }).url, DEFAULT_MCP_URL);
+  const env = { SHAPERS_MCP_URL: "https://mcp.shapers.si/mcp" };
+  assert.equal(parseArgs([], env).url, env.SHAPERS_MCP_URL);
+  assert.equal(parseArgs(["--url", parsed.url], env).url, parsed.url);
 
   const ver = spawnSync(process.execPath, [CLI_PATH, "--version"], { encoding: "utf8" });
   assert.equal(ver.status, 0);
@@ -192,4 +207,30 @@ test("parses multi-line SSE payloads, CLI flags, --help, and --version", () => {
   const help = spawnSync(process.execPath, [CLI_PATH, "--help"], { encoding: "utf8" });
   assert.equal(help.status, 0);
   assert.match(help.stdout, /SHAPERS_API_KEY/);
+});
+
+test("npm-style symlink runs the CLI and reports the canonical endpoint", () => {
+  const dir = mkdtempSync(join(tmpdir(), "shapers-"));
+  try {
+    const command = join(dir, "shapers-mcp");
+    symlinkSync(CLI_PATH, command);
+    const result = spawnSync(process.execPath, [command, "--help"], { encoding: "utf8" });
+    assert.equal(result.status, 0);
+    assert.ok(result.stdout.includes(DEFAULT_MCP_URL));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("never replay credentials or a session on redirect", async () => {
+  const { server, recorder, url } = await startMockServer();
+  try {
+    recorder.mode = "redirect";
+    const bridge = new StreamableHTTPBridge({ url, apiKey: "test", sessionId: "private" });
+    const reply = await bridge.sendMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" }, new PassThrough());
+    assert.equal(recorder.requests.length, 1);
+    assert.equal(reply[0].error.code, -32000);
+  } finally {
+    server.close();
+  }
 });

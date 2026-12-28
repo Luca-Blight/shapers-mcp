@@ -2,7 +2,7 @@
   "mcpServers": {
     "shapers": {
       "type": "http",
-      "url": "https://mcp.shapers.si/mcp"
+      "url": "https://shapers.si/mcp"
     }
   }
 }

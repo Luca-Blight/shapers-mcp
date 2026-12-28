@@ -54,6 +54,13 @@ def _jsonrpc_error(request_id: Any, code: int, message: str) -> dict[str, Any]:
     }
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep credentials and session IDs at the explicitly selected endpoint."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class StreamableHTTPBridge:
     """Forwards line-delimited JSON-RPC messages from stdio to a Streamable HTTP MCP endpoint."""
 
@@ -66,6 +73,7 @@ class StreamableHTTPBridge:
         session_id: str | None = None,
     ) -> None:
         self.url = url
+        self._opener = urllib.request.build_opener(_NoRedirect)
         self.api_key = api_key or None
         self.bearer_token = bearer_token or None
         self.timeout = timeout
@@ -115,7 +123,7 @@ class StreamableHTTPBridge:
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._opener.open(req, timeout=self.timeout) as resp:
                 sid = resp.headers.get("Mcp-Session-Id")
                 if sid:
                     self.session_id = sid

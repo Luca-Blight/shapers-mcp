@@ -16,9 +16,25 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      - name: Require approval for this exact release commit
+        env:
+          APPROVED_SHA: ${{ vars.SHAPERS_PYPI_RELEASE_SHA }}
+        run: |
+          if [ "$APPROVED_SHA" != "$(git rev-parse HEAD)" ]; then
+            echo "::error::Release held. See docs/origin-migration.md"
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test both bridges and verify the public origin
+        run: |
+          python -m unittest discover -s tests -v
+          npm test
+          python scripts/check_origin.py
       - name: Install build tooling
         run: python -m pip install --upgrade build
       - name: Build sdist and wheel

@@ -4,7 +4,7 @@
   "description": "Find engineers and scientists through public work with links to the evidence.",
   "mcpServers": {
     "shapers": {
-      "httpUrl": "https://mcp.shapers.si/mcp",
+      "httpUrl": "https://shapers.si/mcp",
       "headers": {
         "X-API-Key": "${SHAPERS_API_KEY}"
       }

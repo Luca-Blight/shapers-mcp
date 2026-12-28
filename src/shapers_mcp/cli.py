@@ -19,7 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--url",
-        default=os.environ.get("SHAPERS_MCP_URL", DEFAULT_MCP_URL),
+        default=os.environ.get("SHAPERS_MCP_URL") or DEFAULT_MCP_URL,
         help=f"Remote Shapers MCP endpoint URL (default: {DEFAULT_MCP_URL})",
     )
     parser.add_argument(

@@ -2,7 +2,7 @@
 
 Most technical recruiting tools search self-written profile blurbs and job titles. On specialist roles, a generic keyword like *"inference"*, *"photonics"*, *"ROS 2"*, or *"licensing"* returns managers, students, and tangential participants alongside actual practitioners.
 
-**[Shapers](https://shapers.si)** (`https://mcp.shapers.si/mcp`) retrieves candidates directly from primary-source engineering, scientific, patent, and regulatory records—**26 public record systems** listed in the live [source coverage ledger](https://shapers.si/coverage) (`GET https://mcp.shapers.si/tools/coverage`).
+**[Shapers](https://shapers.si)** (`https://shapers.si/mcp`) retrieves candidates directly from primary-source engineering, scientific, patent, and regulatory records—**26 public record systems** listed in the live [source coverage ledger](https://shapers.si/coverage) (`GET https://shapers.si/tools/coverage`).
 
 ## What Shapers Covers
 
@@ -18,7 +18,7 @@ Most technical recruiting tools search self-written profile blurbs and job title
 Check live record counts, inclusion notes, and exclusions at any time without authentication:
 
 ```bash
-curl -fsS https://mcp.shapers.si/tools/coverage
+curl -fsS https://shapers.si/tools/coverage
 ```
 
 ## Authorship vs. Association Boundaries
