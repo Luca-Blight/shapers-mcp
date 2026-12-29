@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shapers",
+  "version": "0.1.0",
+  "description": "Find contributors to a technical project and check what each person authored, reviewed or maintained against linked public work.",
+  "author": {
+    "name": "Shapers",
+    "url": "https://shapers.si"
+  },
+  "homepage": "https://shapers.si/docs/mcp",
+  "repository": "https://github.com/Luca-Blight/shapers-mcp",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "contributors",
+    "code-review",
+    "open-source",
+    "research",
+    "mcp"
+  ]
+}
