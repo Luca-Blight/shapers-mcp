@@ -1,0 +1,27 @@
+identity:
+  author: shapers
+  name: shapers
+  label:
+    en_US: Shapers
+  description:
+    en_US: Find engineers and scientists by their public work.
+  icon: icon.svg
+  tags:
+    - utilities
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Shapers API key
+    help:
+      en_US: Use a Shapers workspace key. Tool calls can use workspace credits.
+    url: https://shapers.si/account
+tools:
+  - tools/find_candidates.yaml
+  - tools/get_profile.yaml
+  - tools/find_similar_projects.yaml
+extra:
+  python:
+    source: provider/devmatch.py

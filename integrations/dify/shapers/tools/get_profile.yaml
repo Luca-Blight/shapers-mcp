@@ -1,0 +1,22 @@
+identity:
+  name: get_profile
+  author: shapers
+  label:
+    en_US: Get Profile
+description:
+  human:
+    en_US: Look up a Shapers profile by an exact identifier.
+  llm: Retrieve evidence for a specific person using a known handle or an identifier returned by Find Candidates. Never guess a handle.
+parameters:
+  - name: handle
+    type: string
+    required: true
+    label:
+      en_US: Handle
+    human_description:
+      en_US: GitHub login, ORCID iD or Shapers candidate identifier.
+    llm_description: Use an exact GitHub login, ORCID iD or unlocked candidate ID.
+    form: llm
+extra:
+  python:
+    source: tools/get_profile.py
