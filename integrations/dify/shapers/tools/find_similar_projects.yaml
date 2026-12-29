@@ -1,0 +1,33 @@
+identity:
+  name: find_similar_projects
+  author: shapers
+  label:
+    en_US: Find Similar Projects
+description:
+  human:
+    en_US: Find open-source projects similar to a seed repo, each with its top contributors.
+  llm: Discover related public GitHub repositories and inspect their contributors.
+parameters:
+  - name: repo
+    type: string
+    required: true
+    label:
+      en_US: Repository
+    human_description:
+      en_US: Seed repo in owner/name form (e.g. karpathy/llm.c). A full github.com URL also works.
+    llm_description: Seed repo in owner/name form (e.g. "karpathy/llm.c"). A full github.com URL is also accepted.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 25
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Number of similar projects to return (1-25, default 10).
+    form: form
+extra:
+  python:
+    source: tools/find_similar_projects.py
